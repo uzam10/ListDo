@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- Cor de fundo do botão -->
+    <solid android:color="#090B10" />
+
+    <!-- Arredondamento das bordas -->
+    <corners android:radius="12dp" />
+
+    <!-- Linha da borda: espessura e cor -->
+    <stroke android:width="2dp" android:color="#28C7C7" />
+</shape>

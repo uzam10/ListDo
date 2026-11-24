@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/coordinatorRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090B10"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/containerPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
+
+        <!-- Cabeçalho -->
+        <TextView
+            android:id="@+id/textLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/anta"
+            android:text="List Do"
+            android:textColor="#00DBFF"
+            android:textSize="34sp"
+            android:textStyle="italic"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textSubtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/anta"
+            android:text="Gestão Inteligente de Tarefas e Hábitos"
+            android:textColor="#28C7C7"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@+id/textLogo"
+            app:layout_constraintTop_toBottomOf="@+id/textLogo" />
+
+        <!-- Botão de zerar hábitos do dia (visível na aba de Hábitos) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetarHabitos"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="20dp"
+            android:contentDescription="Zerar hábitos de hoje"
+            android:visibility="gone"
+            app:backgroundTint="#1F28C7C7"
+            app:icon="@drawable/ic_refresh_24"
+            app:iconSize="20dp"
+            app:iconTint="#00DBFF"
+            app:layout_constraintBottom_toBottomOf="@+id/textSubtitulo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/textLogo"
+            tools:visibility="visible" />
+
+        <!-- Abas (TabLayout Material 3) -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/fundo_cabecalho"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textSubtitulo"
+            app:tabIndicatorColor="#00DBFF"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicatorHeight="3dp"
+            app:tabRippleColor="#2028C7C7"
+            app:tabSelectedTextColor="#00DBFF"
+            app:tabTextColor="#8892B0" />
+
+        <!-- ViewPager2 para navegação deslizante -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tabLayout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Botão Flutuante Dinâmico -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAdicionar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="28dp"
+        android:fontFamily="@font/anta"
+        android:text="Nova Tarefa"
+        android:textColor="#090B10"
+        android:textStyle="bold"
+        app:backgroundTint="#00DBFF"
+        app:icon="@drawable/baseline_add_24"
+        app:iconTint="#090B10" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
